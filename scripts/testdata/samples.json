@@ -1,0 +1,16 @@
+[
+  {
+    "id": "adventureworks",
+    "file": "adventureworks.tsv",
+    "label": "AdventureWorks",
+    "description": "Microsoft's SQL Server sample: the DW (Kimball star schema) and OLTP databases, 102 tables in two catalogs, converted to Databricks query output.",
+    "notice": "adventureworks.tsv: derived from the AdventureWorks sample databases, Copyright (c) Microsoft Corporation, MIT License, https://github.com/microsoft/sql-server-samples"
+  },
+  {
+    "id": "databricks",
+    "file": "databricks-samples.tsv",
+    "label": "Databricks samples (TPC-H + TPC-DS)",
+    "description": "The schemas in Databricks' built-in samples catalog (samples.tpch, samples.tpcds_sf1), 33 tables. Databricks declares no keys on them; the keys here come from the TPC kits.",
+    "notice": "databricks-samples.tsv: table and column names of the TPC-H and TPC-DS benchmark schemas (TPC Benchmark is a trademark of the Transaction Processing Performance Council, https://www.tpc.org), as published in Databricks' samples catalog; keys from the public TPC kit DDL."
+  }
+]

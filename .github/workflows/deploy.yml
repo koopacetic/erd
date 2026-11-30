@@ -1,0 +1,48 @@
+# Build the site and publish it to GitHub Pages on every push to main (or on demand).
+#
+# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Nothing is committed back to the repository; the built site lives only in the Pages deployment.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read # read the repository
+  pages: write # publish to Pages
+  id-token: write # prove to Pages that this workflow is allowed to deploy
+
+concurrency: # a newer push cancels an older, still-running deploy
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci # exact versions from package-lock.json
+      - run: pipx install ruff==0.17.5 # for npm run lint:py
+      - run: npm run lint # Biome (TS/CSS/JSON) + ruff (Python scripts)
+      - run: npm test # unit tests
+      # The sample datasets in public/samples/ are committed, so nothing is downloaded or regenerated here.
+      - run: npm run build # type-check + Vite bundle into dist/ (copies public/samples/)
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

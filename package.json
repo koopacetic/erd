@@ -1,0 +1,38 @@
+{
+  "name": "erd-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Static, browser-only ERD explorer for database metadata",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "eval": "node scripts/eval-inference.ts",
+    "lint": "biome check . && npm run lint:py",
+    "lint:fix": "biome check --write .",
+    "lint:py": "ruff check scripts",
+    "samples": "bash scripts/testdata/build_samples.sh all",
+    "samples:adventureworks": "bash scripts/testdata/build_samples.sh adventureworks",
+    "samples:databricks": "bash scripts/testdata/build_samples.sh databricks"
+  },
+  "dependencies": {
+    "cytoscape": "3.35.0",
+    "elkjs": "0.13.0",
+    "idb-keyval": "6.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/cytoscape": "3.31.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}

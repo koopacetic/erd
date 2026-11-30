@@ -1,0 +1,14 @@
+[
+ {
+  "id": "adventureworks",
+  "file": "adventureworks.tsv",
+  "label": "AdventureWorks",
+  "description": "Microsoft's SQL Server sample: the DW (Kimball star schema) and OLTP databases, 102 tables in two catalogs, converted to Databricks query output."
+ },
+ {
+  "id": "databricks",
+  "file": "databricks-samples.tsv",
+  "label": "Databricks samples (TPC-H + TPC-DS)",
+  "description": "The schemas in Databricks' built-in samples catalog (samples.tpch, samples.tpcds_sf1), 33 tables. Databricks declares no keys on them; the keys here come from the TPC kits."
+ }
+]

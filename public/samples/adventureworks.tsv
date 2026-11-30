@@ -1,0 +1,845 @@
+table_catalog	table_schema	table_name	table_type	column_name	ordinal_position	data_type	is_nullable	pk_constraint	fk_constraint	ref_catalog	ref_schema	ref_table	ref_column
+adventureworks_dw	dbo	adventure_works_dw_build_version	MANAGED	db_version	0	STRING	YES						
+adventureworks_dw	dbo	adventure_works_dw_build_version	MANAGED	version_date	1	TIMESTAMP	YES						
+adventureworks_dw	dbo	database_log	MANAGED	database_log_id	0	INT	NO	pk_database_log_database_log_id					
+adventureworks_dw	dbo	database_log	MANAGED	post_time	1	TIMESTAMP	NO						
+adventureworks_dw	dbo	database_log	MANAGED	database_user	2	STRING	NO						
+adventureworks_dw	dbo	database_log	MANAGED	event	3	STRING	NO						
+adventureworks_dw	dbo	database_log	MANAGED	schema	4	STRING	YES						
+adventureworks_dw	dbo	database_log	MANAGED	object	5	STRING	YES						
+adventureworks_dw	dbo	database_log	MANAGED	tsql	6	STRING	NO						
+adventureworks_dw	dbo	database_log	MANAGED	xml_event	7	STRING	NO						
+adventureworks_dw	dbo	dim_account	MANAGED	account_key	0	INT	NO	pk_dim_account					
+adventureworks_dw	dbo	dim_account	MANAGED	parent_account_key	1	INT	YES		fk_dim_account_dim_account	adventureworks_dw	dbo	dim_account	account_key
+adventureworks_dw	dbo	dim_account	MANAGED	account_code_alternate_key	2	INT	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	parent_account_code_alternate_key	3	INT	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	account_description	4	STRING	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	account_type	5	STRING	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	operator	6	STRING	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	custom_members	7	STRING	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	value_type	8	STRING	YES						
+adventureworks_dw	dbo	dim_account	MANAGED	custom_member_options	9	STRING	YES						
+adventureworks_dw	dbo	dim_currency	MANAGED	currency_key	0	INT	NO	pk_dim_currency_currency_key					
+adventureworks_dw	dbo	dim_currency	MANAGED	currency_alternate_key	1	STRING	NO						
+adventureworks_dw	dbo	dim_currency	MANAGED	currency_name	2	STRING	NO						
+adventureworks_dw	dbo	dim_customer	MANAGED	customer_key	0	INT	NO	pk_dim_customer_customer_key					
+adventureworks_dw	dbo	dim_customer	MANAGED	geography_key	1	INT	YES		fk_dim_customer_dim_geography	adventureworks_dw	dbo	dim_geography	geography_key
+adventureworks_dw	dbo	dim_customer	MANAGED	customer_alternate_key	2	STRING	NO						
+adventureworks_dw	dbo	dim_customer	MANAGED	title	3	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	first_name	4	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	middle_name	5	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	last_name	6	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	name_style	7	BOOLEAN	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	birth_date	8	DATE	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	marital_status	9	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	suffix	10	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	gender	11	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	email_address	12	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	yearly_income	13	DECIMAL	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	total_children	14	TINYINT	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	number_children_at_home	15	TINYINT	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	english_education	16	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	spanish_education	17	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	french_education	18	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	english_occupation	19	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	spanish_occupation	20	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	french_occupation	21	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	house_owner_flag	22	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	number_cars_owned	23	TINYINT	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	address_line1	24	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	address_line2	25	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	phone	26	STRING	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	date_first_purchase	27	DATE	YES						
+adventureworks_dw	dbo	dim_customer	MANAGED	commute_distance	28	STRING	YES						
+adventureworks_dw	dbo	dim_date	MANAGED	date_key	0	INT	NO	pk_dim_date_date_key					
+adventureworks_dw	dbo	dim_date	MANAGED	full_date_alternate_key	1	DATE	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	day_number_of_week	2	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	english_day_name_of_week	3	STRING	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	spanish_day_name_of_week	4	STRING	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	french_day_name_of_week	5	STRING	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	day_number_of_month	6	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	day_number_of_year	7	SMALLINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	week_number_of_year	8	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	english_month_name	9	STRING	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	spanish_month_name	10	STRING	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	french_month_name	11	STRING	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	month_number_of_year	12	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	calendar_quarter	13	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	calendar_year	14	SMALLINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	calendar_semester	15	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	fiscal_quarter	16	TINYINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	fiscal_year	17	SMALLINT	NO						
+adventureworks_dw	dbo	dim_date	MANAGED	fiscal_semester	18	TINYINT	NO						
+adventureworks_dw	dbo	dim_department_group	MANAGED	department_group_key	0	INT	NO	pk_dim_department_group					
+adventureworks_dw	dbo	dim_department_group	MANAGED	parent_department_group_key	1	INT	YES		fk_dim_department_group_dim_department_group	adventureworks_dw	dbo	dim_department_group	department_group_key
+adventureworks_dw	dbo	dim_department_group	MANAGED	department_group_name	2	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	employee_key	0	INT	NO	pk_dim_employee_employee_key					
+adventureworks_dw	dbo	dim_employee	MANAGED	parent_employee_key	1	INT	YES		fk_dim_employee_dim_employee	adventureworks_dw	dbo	dim_employee	employee_key
+adventureworks_dw	dbo	dim_employee	MANAGED	employee_national_id_alternate_key	2	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	parent_employee_national_id_alternate_key	3	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	sales_territory_key	4	INT	YES		fk_dim_employee_dim_sales_territory	adventureworks_dw	dbo	dim_sales_territory	sales_territory_key
+adventureworks_dw	dbo	dim_employee	MANAGED	first_name	5	STRING	NO						
+adventureworks_dw	dbo	dim_employee	MANAGED	last_name	6	STRING	NO						
+adventureworks_dw	dbo	dim_employee	MANAGED	middle_name	7	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	name_style	8	BOOLEAN	NO						
+adventureworks_dw	dbo	dim_employee	MANAGED	title	9	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	hire_date	10	DATE	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	birth_date	11	DATE	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	login_id	12	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	email_address	13	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	phone	14	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	marital_status	15	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	emergency_contact_name	16	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	emergency_contact_phone	17	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	salaried_flag	18	BOOLEAN	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	gender	19	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	pay_frequency	20	TINYINT	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	base_rate	21	DECIMAL	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	vacation_hours	22	SMALLINT	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	sick_leave_hours	23	SMALLINT	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	current_flag	24	BOOLEAN	NO						
+adventureworks_dw	dbo	dim_employee	MANAGED	sales_person_flag	25	BOOLEAN	NO						
+adventureworks_dw	dbo	dim_employee	MANAGED	department_name	26	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	start_date	27	DATE	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	end_date	28	DATE	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	status	29	STRING	YES						
+adventureworks_dw	dbo	dim_employee	MANAGED	employee_photo	30	BINARY	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	geography_key	0	INT	NO	pk_dim_geography_geography_key					
+adventureworks_dw	dbo	dim_geography	MANAGED	city	1	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	state_province_code	2	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	state_province_name	3	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	country_region_code	4	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	english_country_region_name	5	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	spanish_country_region_name	6	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	french_country_region_name	7	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	postal_code	8	STRING	YES						
+adventureworks_dw	dbo	dim_geography	MANAGED	sales_territory_key	9	INT	YES		fk_dim_geography_dim_sales_territory	adventureworks_dw	dbo	dim_sales_territory	sales_territory_key
+adventureworks_dw	dbo	dim_geography	MANAGED	ip_address_locator	10	STRING	YES						
+adventureworks_dw	dbo	dim_organization	MANAGED	organization_key	0	INT	NO	pk_dim_organization					
+adventureworks_dw	dbo	dim_organization	MANAGED	parent_organization_key	1	INT	YES		fk_dim_organization_dim_organization	adventureworks_dw	dbo	dim_organization	organization_key
+adventureworks_dw	dbo	dim_organization	MANAGED	percentage_of_ownership	2	STRING	YES						
+adventureworks_dw	dbo	dim_organization	MANAGED	organization_name	3	STRING	YES						
+adventureworks_dw	dbo	dim_organization	MANAGED	currency_key	4	INT	YES		fk_dim_organization_dim_currency	adventureworks_dw	dbo	dim_currency	currency_key
+adventureworks_dw	dbo	dim_product	MANAGED	product_key	0	INT	NO	pk_dim_product_product_key					
+adventureworks_dw	dbo	dim_product	MANAGED	product_alternate_key	1	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	product_subcategory_key	2	INT	YES		fk_dim_product_dim_product_subcategory	adventureworks_dw	dbo	dim_product_subcategory	product_subcategory_key
+adventureworks_dw	dbo	dim_product	MANAGED	weight_unit_measure_code	3	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	size_unit_measure_code	4	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	english_product_name	5	STRING	NO						
+adventureworks_dw	dbo	dim_product	MANAGED	spanish_product_name	6	STRING	NO						
+adventureworks_dw	dbo	dim_product	MANAGED	french_product_name	7	STRING	NO						
+adventureworks_dw	dbo	dim_product	MANAGED	standard_cost	8	DECIMAL	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	finished_goods_flag	9	BOOLEAN	NO						
+adventureworks_dw	dbo	dim_product	MANAGED	color	10	STRING	NO						
+adventureworks_dw	dbo	dim_product	MANAGED	safety_stock_level	11	SMALLINT	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	reorder_point	12	SMALLINT	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	list_price	13	DECIMAL	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	size	14	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	size_range	15	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	weight	16	DOUBLE	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	days_to_manufacture	17	INT	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	product_line	18	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	dealer_price	19	DECIMAL	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	class	20	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	style	21	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	model_name	22	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	large_photo	23	BINARY	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	english_description	24	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	french_description	25	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	chinese_description	26	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	arabic_description	27	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	hebrew_description	28	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	thai_description	29	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	german_description	30	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	japanese_description	31	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	turkish_description	32	STRING	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	start_date	33	TIMESTAMP	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	end_date	34	TIMESTAMP	YES						
+adventureworks_dw	dbo	dim_product	MANAGED	status	35	STRING	YES						
+adventureworks_dw	dbo	dim_product_category	MANAGED	product_category_key	0	INT	NO	pk_dim_product_category_product_category_key					
+adventureworks_dw	dbo	dim_product_category	MANAGED	product_category_alternate_key	1	INT	YES						
+adventureworks_dw	dbo	dim_product_category	MANAGED	english_product_category_name	2	STRING	NO						
+adventureworks_dw	dbo	dim_product_category	MANAGED	spanish_product_category_name	3	STRING	NO						
+adventureworks_dw	dbo	dim_product_category	MANAGED	french_product_category_name	4	STRING	NO						
+adventureworks_dw	dbo	dim_product_subcategory	MANAGED	product_subcategory_key	0	INT	NO	pk_dim_product_subcategory_product_subcategory_key					
+adventureworks_dw	dbo	dim_product_subcategory	MANAGED	product_subcategory_alternate_key	1	INT	YES						
+adventureworks_dw	dbo	dim_product_subcategory	MANAGED	english_product_subcategory_name	2	STRING	NO						
+adventureworks_dw	dbo	dim_product_subcategory	MANAGED	spanish_product_subcategory_name	3	STRING	NO						
+adventureworks_dw	dbo	dim_product_subcategory	MANAGED	french_product_subcategory_name	4	STRING	NO						
+adventureworks_dw	dbo	dim_product_subcategory	MANAGED	product_category_key	5	INT	YES		fk_dim_product_subcategory_dim_product_category	adventureworks_dw	dbo	dim_product_category	product_category_key
+adventureworks_dw	dbo	dim_promotion	MANAGED	promotion_key	0	INT	NO	pk_dim_promotion_promotion_key					
+adventureworks_dw	dbo	dim_promotion	MANAGED	promotion_alternate_key	1	INT	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	english_promotion_name	2	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	spanish_promotion_name	3	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	french_promotion_name	4	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	discount_pct	5	DOUBLE	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	english_promotion_type	6	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	spanish_promotion_type	7	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	french_promotion_type	8	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	english_promotion_category	9	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	spanish_promotion_category	10	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	french_promotion_category	11	STRING	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	start_date	12	TIMESTAMP	NO						
+adventureworks_dw	dbo	dim_promotion	MANAGED	end_date	13	TIMESTAMP	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	min_qty	14	INT	YES						
+adventureworks_dw	dbo	dim_promotion	MANAGED	max_qty	15	INT	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	reseller_key	0	INT	NO	pk_dim_reseller_reseller_key					
+adventureworks_dw	dbo	dim_reseller	MANAGED	geography_key	1	INT	YES		fk_dim_reseller_dim_geography	adventureworks_dw	dbo	dim_geography	geography_key
+adventureworks_dw	dbo	dim_reseller	MANAGED	reseller_alternate_key	2	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	phone	3	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	business_type	4	STRING	NO						
+adventureworks_dw	dbo	dim_reseller	MANAGED	reseller_name	5	STRING	NO						
+adventureworks_dw	dbo	dim_reseller	MANAGED	number_employees	6	INT	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	order_frequency	7	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	order_month	8	TINYINT	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	first_order_year	9	INT	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	last_order_year	10	INT	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	product_line	11	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	address_line1	12	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	address_line2	13	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	annual_sales	14	DECIMAL	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	bank_name	15	STRING	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	min_payment_type	16	TINYINT	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	min_payment_amount	17	DECIMAL	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	annual_revenue	18	DECIMAL	YES						
+adventureworks_dw	dbo	dim_reseller	MANAGED	year_opened	19	INT	YES						
+adventureworks_dw	dbo	dim_sales_reason	MANAGED	sales_reason_key	0	INT	NO	pk_dim_sales_reason_sales_reason_key					
+adventureworks_dw	dbo	dim_sales_reason	MANAGED	sales_reason_alternate_key	1	INT	NO						
+adventureworks_dw	dbo	dim_sales_reason	MANAGED	sales_reason_name	2	STRING	NO						
+adventureworks_dw	dbo	dim_sales_reason	MANAGED	sales_reason_reason_type	3	STRING	NO						
+adventureworks_dw	dbo	dim_sales_territory	MANAGED	sales_territory_key	0	INT	NO	pk_dim_sales_territory_sales_territory_key					
+adventureworks_dw	dbo	dim_sales_territory	MANAGED	sales_territory_alternate_key	1	INT	YES						
+adventureworks_dw	dbo	dim_sales_territory	MANAGED	sales_territory_region	2	STRING	NO						
+adventureworks_dw	dbo	dim_sales_territory	MANAGED	sales_territory_country	3	STRING	NO						
+adventureworks_dw	dbo	dim_sales_territory	MANAGED	sales_territory_group	4	STRING	YES						
+adventureworks_dw	dbo	dim_sales_territory	MANAGED	sales_territory_image	5	BINARY	YES						
+adventureworks_dw	dbo	dim_scenario	MANAGED	scenario_key	0	INT	NO	pk_dim_scenario					
+adventureworks_dw	dbo	dim_scenario	MANAGED	scenario_name	1	STRING	YES						
+adventureworks_dw	dbo	fact_additional_international_product_description	MANAGED	product_key	0	INT	NO	pk_fact_additional_international_product_description_product_key_culture_name					
+adventureworks_dw	dbo	fact_additional_international_product_description	MANAGED	culture_name	1	STRING	NO	pk_fact_additional_international_product_description_product_key_culture_name					
+adventureworks_dw	dbo	fact_additional_international_product_description	MANAGED	product_description	2	STRING	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	fact_call_center_id	0	INT	NO	pk_fact_call_center_fact_call_center_id					
+adventureworks_dw	dbo	fact_call_center	MANAGED	date_key	1	INT	NO		fk_fact_call_center_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_call_center	MANAGED	wage_type	2	STRING	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	shift	3	STRING	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	level_one_operators	4	SMALLINT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	level_two_operators	5	SMALLINT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	total_operators	6	SMALLINT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	calls	7	INT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	automatic_responses	8	INT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	orders	9	INT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	issues_raised	10	SMALLINT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	average_time_per_issue	11	SMALLINT	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	service_grade	12	DOUBLE	NO						
+adventureworks_dw	dbo	fact_call_center	MANAGED	date	13	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_currency_rate	MANAGED	currency_key	0	INT	NO	pk_fact_currency_rate_currency_key_date_key	fk_fact_currency_rate_dim_currency	adventureworks_dw	dbo	dim_currency	currency_key
+adventureworks_dw	dbo	fact_currency_rate	MANAGED	date_key	1	INT	NO	pk_fact_currency_rate_currency_key_date_key	fk_fact_currency_rate_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_currency_rate	MANAGED	average_rate	2	DOUBLE	NO						
+adventureworks_dw	dbo	fact_currency_rate	MANAGED	end_of_day_rate	3	DOUBLE	NO						
+adventureworks_dw	dbo	fact_currency_rate	MANAGED	date	4	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_finance	MANAGED	finance_key	0	INT	NO						
+adventureworks_dw	dbo	fact_finance	MANAGED	date_key	1	INT	NO		fk_fact_finance_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_finance	MANAGED	organization_key	2	INT	NO		fk_fact_finance_dim_organization	adventureworks_dw	dbo	dim_organization	organization_key
+adventureworks_dw	dbo	fact_finance	MANAGED	department_group_key	3	INT	NO		fk_fact_finance_dim_department_group	adventureworks_dw	dbo	dim_department_group	department_group_key
+adventureworks_dw	dbo	fact_finance	MANAGED	scenario_key	4	INT	NO		fk_fact_finance_dim_scenario	adventureworks_dw	dbo	dim_scenario	scenario_key
+adventureworks_dw	dbo	fact_finance	MANAGED	account_key	5	INT	NO		fk_fact_finance_dim_account	adventureworks_dw	dbo	dim_account	account_key
+adventureworks_dw	dbo	fact_finance	MANAGED	amount	6	DOUBLE	NO						
+adventureworks_dw	dbo	fact_finance	MANAGED	date	7	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	product_key	0	INT	NO		fk_fact_internet_sales_dim_product	adventureworks_dw	dbo	dim_product	product_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	order_date_key	1	INT	NO		fk_fact_internet_sales_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	due_date_key	2	INT	NO		fk_fact_internet_sales_dim_date1	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	ship_date_key	3	INT	NO		fk_fact_internet_sales_dim_date2	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	customer_key	4	INT	NO		fk_fact_internet_sales_dim_customer	adventureworks_dw	dbo	dim_customer	customer_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	promotion_key	5	INT	NO		fk_fact_internet_sales_dim_promotion	adventureworks_dw	dbo	dim_promotion	promotion_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	currency_key	6	INT	NO		fk_fact_internet_sales_dim_currency	adventureworks_dw	dbo	dim_currency	currency_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	sales_territory_key	7	INT	NO		fk_fact_internet_sales_dim_sales_territory	adventureworks_dw	dbo	dim_sales_territory	sales_territory_key
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	sales_order_number	8	STRING	NO	pk_fact_internet_sales_sales_order_number_sales_order_line_number					
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	sales_order_line_number	9	TINYINT	NO	pk_fact_internet_sales_sales_order_number_sales_order_line_number					
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	revision_number	10	TINYINT	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	order_quantity	11	SMALLINT	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	unit_price	12	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	extended_amount	13	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	unit_price_discount_pct	14	DOUBLE	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	discount_amount	15	DOUBLE	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	product_standard_cost	16	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	total_product_cost	17	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	sales_amount	18	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	tax_amt	19	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	freight	20	DECIMAL	NO						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	carrier_tracking_number	21	STRING	YES						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	customer_po_number	22	STRING	YES						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	order_date	23	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	due_date	24	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_internet_sales	MANAGED	ship_date	25	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_internet_sales_reason	MANAGED	sales_order_number	0	STRING	NO	pk_fact_internet_sales_reason_sales_order_number_sales_order_line_number_sales_reason_key	fk_fact_internet_sales_reason_fact_internet_sales	adventureworks_dw	dbo	fact_internet_sales	sales_order_number
+adventureworks_dw	dbo	fact_internet_sales_reason	MANAGED	sales_order_line_number	1	TINYINT	NO	pk_fact_internet_sales_reason_sales_order_number_sales_order_line_number_sales_reason_key	fk_fact_internet_sales_reason_fact_internet_sales	adventureworks_dw	dbo	fact_internet_sales	sales_order_line_number
+adventureworks_dw	dbo	fact_internet_sales_reason	MANAGED	sales_reason_key	2	INT	NO	pk_fact_internet_sales_reason_sales_order_number_sales_order_line_number_sales_reason_key	fk_fact_internet_sales_reason_dim_sales_reason	adventureworks_dw	dbo	dim_sales_reason	sales_reason_key
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	product_key	0	INT	NO	pk_fact_product_inventory	fk_fact_product_inventory_dim_product	adventureworks_dw	dbo	dim_product	product_key
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	date_key	1	INT	NO	pk_fact_product_inventory	fk_fact_product_inventory_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	movement_date	2	DATE	NO						
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	unit_cost	3	DECIMAL	NO						
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	units_in	4	INT	NO						
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	units_out	5	INT	NO						
+adventureworks_dw	dbo	fact_product_inventory	MANAGED	units_balance	6	INT	NO						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	product_key	0	INT	NO		fk_fact_reseller_sales_dim_product	adventureworks_dw	dbo	dim_product	product_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	order_date_key	1	INT	NO		fk_fact_reseller_sales_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	due_date_key	2	INT	NO		fk_fact_reseller_sales_dim_date1	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	ship_date_key	3	INT	NO		fk_fact_reseller_sales_dim_date2	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	reseller_key	4	INT	NO		fk_fact_reseller_sales_dim_reseller	adventureworks_dw	dbo	dim_reseller	reseller_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	employee_key	5	INT	NO		fk_fact_reseller_sales_dim_employee	adventureworks_dw	dbo	dim_employee	employee_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	promotion_key	6	INT	NO		fk_fact_reseller_sales_dim_promotion	adventureworks_dw	dbo	dim_promotion	promotion_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	currency_key	7	INT	NO		fk_fact_reseller_sales_dim_currency	adventureworks_dw	dbo	dim_currency	currency_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	sales_territory_key	8	INT	NO		fk_fact_reseller_sales_dim_sales_territory	adventureworks_dw	dbo	dim_sales_territory	sales_territory_key
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	sales_order_number	9	STRING	NO	pk_fact_reseller_sales_sales_order_number_sales_order_line_number					
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	sales_order_line_number	10	TINYINT	NO	pk_fact_reseller_sales_sales_order_number_sales_order_line_number					
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	revision_number	11	TINYINT	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	order_quantity	12	SMALLINT	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	unit_price	13	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	extended_amount	14	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	unit_price_discount_pct	15	DOUBLE	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	discount_amount	16	DOUBLE	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	product_standard_cost	17	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	total_product_cost	18	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	sales_amount	19	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	tax_amt	20	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	freight	21	DECIMAL	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	carrier_tracking_number	22	STRING	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	customer_po_number	23	STRING	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	order_date	24	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	due_date	25	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_reseller_sales	MANAGED	ship_date	26	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	sales_quota_key	0	INT	NO	pk_fact_sales_quota_sales_quota_key					
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	employee_key	1	INT	NO		fk_fact_sales_quota_dim_employee	adventureworks_dw	dbo	dim_employee	employee_key
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	date_key	2	INT	NO		fk_fact_sales_quota_dim_date	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	calendar_year	3	SMALLINT	NO						
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	calendar_quarter	4	TINYINT	NO						
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	sales_amount_quota	5	DECIMAL	NO						
+adventureworks_dw	dbo	fact_sales_quota	MANAGED	date	6	TIMESTAMP	YES						
+adventureworks_dw	dbo	fact_survey_response	MANAGED	survey_response_key	0	INT	NO	pk_fact_survey_response_survey_response_key					
+adventureworks_dw	dbo	fact_survey_response	MANAGED	date_key	1	INT	NO		fk_fact_survey_response_date_key	adventureworks_dw	dbo	dim_date	date_key
+adventureworks_dw	dbo	fact_survey_response	MANAGED	customer_key	2	INT	NO		fk_fact_survey_response_customer_key	adventureworks_dw	dbo	dim_customer	customer_key
+adventureworks_dw	dbo	fact_survey_response	MANAGED	product_category_key	3	INT	NO						
+adventureworks_dw	dbo	fact_survey_response	MANAGED	english_product_category_name	4	STRING	NO						
+adventureworks_dw	dbo	fact_survey_response	MANAGED	product_subcategory_key	5	INT	NO						
+adventureworks_dw	dbo	fact_survey_response	MANAGED	english_product_subcategory_name	6	STRING	NO						
+adventureworks_dw	dbo	fact_survey_response	MANAGED	date	7	TIMESTAMP	YES						
+adventureworks_dw	dbo	new_fact_currency_rate	MANAGED	average_rate	0	FLOAT	YES						
+adventureworks_dw	dbo	new_fact_currency_rate	MANAGED	currency_id	1	STRING	YES						
+adventureworks_dw	dbo	new_fact_currency_rate	MANAGED	currency_date	2	DATE	YES						
+adventureworks_dw	dbo	new_fact_currency_rate	MANAGED	end_of_day_rate	3	FLOAT	YES						
+adventureworks_dw	dbo	new_fact_currency_rate	MANAGED	currency_key	4	INT	YES						
+adventureworks_dw	dbo	new_fact_currency_rate	MANAGED	date_key	5	INT	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	prospective_buyer_key	0	INT	NO	pk_prospective_buyer_prospective_buyer_key					
+adventureworks_dw	dbo	prospective_buyer	MANAGED	prospect_alternate_key	1	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	first_name	2	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	middle_name	3	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	last_name	4	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	birth_date	5	TIMESTAMP	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	marital_status	6	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	gender	7	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	email_address	8	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	yearly_income	9	DECIMAL	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	total_children	10	TINYINT	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	number_children_at_home	11	TINYINT	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	education	12	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	occupation	13	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	house_owner_flag	14	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	number_cars_owned	15	TINYINT	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	address_line1	16	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	address_line2	17	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	city	18	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	state_province_code	19	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	postal_code	20	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	phone	21	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	salutation	22	STRING	YES						
+adventureworks_dw	dbo	prospective_buyer	MANAGED	unknown	23	INT	YES						
+adventureworks_dw	dbo	sysdiagrams	MANAGED	name	0	STRING	NO						
+adventureworks_dw	dbo	sysdiagrams	MANAGED	principal_id	1	INT	NO						
+adventureworks_dw	dbo	sysdiagrams	MANAGED	diagram_id	2	INT	NO	pk_sysdiagr_c2_b05_b616_b24_ea82					
+adventureworks_dw	dbo	sysdiagrams	MANAGED	version	3	INT	YES						
+adventureworks_dw	dbo	sysdiagrams	MANAGED	definition	4	BINARY	YES						
+adventureworks	dbo	aw_build_version	MANAGED	system_information_id	0	TINYINT	NO	pk_aw_build_version_system_information_id					
+adventureworks	dbo	aw_build_version	MANAGED	version_date	1	TIMESTAMP	NO						
+adventureworks	dbo	aw_build_version	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	dbo	database_log	MANAGED	database_log_id	0	INT	NO	pk_database_log_database_log_id					
+adventureworks	dbo	database_log	MANAGED	post_time	1	TIMESTAMP	NO						
+adventureworks	dbo	database_log	MANAGED	database_user	2	STRING	NO						
+adventureworks	dbo	database_log	MANAGED	event	3	STRING	NO						
+adventureworks	dbo	database_log	MANAGED	schema	4	STRING	YES						
+adventureworks	dbo	database_log	MANAGED	object	5	STRING	YES						
+adventureworks	dbo	database_log	MANAGED	tsql	6	STRING	NO						
+adventureworks	dbo	database_log	MANAGED	xml_event	7	STRING	NO						
+adventureworks	dbo	error_log	MANAGED	error_log_id	0	INT	NO	pk_error_log_error_log_id					
+adventureworks	dbo	error_log	MANAGED	error_time	1	TIMESTAMP	NO						
+adventureworks	dbo	error_log	MANAGED	user_name	2	STRING	NO						
+adventureworks	dbo	error_log	MANAGED	error_number	3	INT	NO						
+adventureworks	dbo	error_log	MANAGED	error_severity	4	INT	YES						
+adventureworks	dbo	error_log	MANAGED	error_state	5	INT	YES						
+adventureworks	dbo	error_log	MANAGED	error_procedure	6	STRING	YES						
+adventureworks	dbo	error_log	MANAGED	error_line	7	INT	YES						
+adventureworks	dbo	error_log	MANAGED	error_message	8	STRING	NO						
+adventureworks	human_resources	department	MANAGED	department_id	0	SMALLINT	NO	pk_department_department_id					
+adventureworks	human_resources	department	MANAGED	name	1	STRING	NO						
+adventureworks	human_resources	department	MANAGED	group_name	2	STRING	NO						
+adventureworks	human_resources	department	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	human_resources	employee	MANAGED	business_entity_id	0	INT	NO	pk_employee_business_entity_id	fk_employee_person_business_entity_id	adventureworks	person	person	business_entity_id
+adventureworks	human_resources	employee	MANAGED	national_id_number	1	STRING	NO						
+adventureworks	human_resources	employee	MANAGED	login_id	2	STRING	NO						
+adventureworks	human_resources	employee	MANAGED	organization_node	3	BINARY	YES						
+adventureworks	human_resources	employee	MANAGED	organization_level	4	STRING	YES						
+adventureworks	human_resources	employee	MANAGED	job_title	5	STRING	NO						
+adventureworks	human_resources	employee	MANAGED	birth_date	6	DATE	NO						
+adventureworks	human_resources	employee	MANAGED	marital_status	7	STRING	NO						
+adventureworks	human_resources	employee	MANAGED	gender	8	STRING	NO						
+adventureworks	human_resources	employee	MANAGED	hire_date	9	DATE	NO						
+adventureworks	human_resources	employee	MANAGED	salaried_flag	10	BOOLEAN	NO						
+adventureworks	human_resources	employee	MANAGED	vacation_hours	11	SMALLINT	NO						
+adventureworks	human_resources	employee	MANAGED	sick_leave_hours	12	SMALLINT	NO						
+adventureworks	human_resources	employee	MANAGED	current_flag	13	BOOLEAN	NO						
+adventureworks	human_resources	employee	MANAGED	rowguid	14	STRING	NO						
+adventureworks	human_resources	employee	MANAGED	modified_date	15	TIMESTAMP	NO						
+adventureworks	human_resources	employee_department_history	MANAGED	business_entity_id	0	INT	NO	pk_employee_department_history_business_entity_id_start_date_department_id	fk_employee_department_history_employee_business_entity_id	adventureworks	human_resources	employee	business_entity_id
+adventureworks	human_resources	employee_department_history	MANAGED	department_id	1	SMALLINT	NO	pk_employee_department_history_business_entity_id_start_date_department_id	fk_employee_department_history_department_department_id	adventureworks	human_resources	department	department_id
+adventureworks	human_resources	employee_department_history	MANAGED	shift_id	2	TINYINT	NO	pk_employee_department_history_business_entity_id_start_date_department_id	fk_employee_department_history_shift_shift_id	adventureworks	human_resources	shift	shift_id
+adventureworks	human_resources	employee_department_history	MANAGED	start_date	3	DATE	NO	pk_employee_department_history_business_entity_id_start_date_department_id					
+adventureworks	human_resources	employee_department_history	MANAGED	end_date	4	DATE	YES						
+adventureworks	human_resources	employee_department_history	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	human_resources	employee_pay_history	MANAGED	business_entity_id	0	INT	NO	pk_employee_pay_history_business_entity_id_rate_change_date	fk_employee_pay_history_employee_business_entity_id	adventureworks	human_resources	employee	business_entity_id
+adventureworks	human_resources	employee_pay_history	MANAGED	rate_change_date	1	TIMESTAMP	NO	pk_employee_pay_history_business_entity_id_rate_change_date					
+adventureworks	human_resources	employee_pay_history	MANAGED	rate	2	DECIMAL	NO						
+adventureworks	human_resources	employee_pay_history	MANAGED	pay_frequency	3	TINYINT	NO						
+adventureworks	human_resources	employee_pay_history	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	human_resources	job_candidate	MANAGED	job_candidate_id	0	INT	NO	pk_job_candidate_job_candidate_id					
+adventureworks	human_resources	job_candidate	MANAGED	business_entity_id	1	INT	YES		fk_job_candidate_employee_business_entity_id	adventureworks	human_resources	employee	business_entity_id
+adventureworks	human_resources	job_candidate	MANAGED	resume	2	STRING	YES						
+adventureworks	human_resources	job_candidate	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	human_resources	shift	MANAGED	shift_id	0	TINYINT	NO	pk_shift_shift_id					
+adventureworks	human_resources	shift	MANAGED	name	1	STRING	NO						
+adventureworks	human_resources	shift	MANAGED	start_time	2	STRING	NO						
+adventureworks	human_resources	shift	MANAGED	end_time	3	STRING	NO						
+adventureworks	human_resources	shift	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	person	address	MANAGED	address_id	0	INT	NO	pk_address_address_id					
+adventureworks	person	address	MANAGED	address_line1	1	STRING	NO						
+adventureworks	person	address	MANAGED	address_line2	2	STRING	YES						
+adventureworks	person	address	MANAGED	city	3	STRING	NO						
+adventureworks	person	address	MANAGED	state_province_id	4	INT	NO		fk_address_state_province_state_province_id	adventureworks	person	state_province	state_province_id
+adventureworks	person	address	MANAGED	postal_code	5	STRING	NO						
+adventureworks	person	address	MANAGED	spatial_location	6	BINARY	YES						
+adventureworks	person	address	MANAGED	rowguid	7	STRING	NO						
+adventureworks	person	address	MANAGED	modified_date	8	TIMESTAMP	NO						
+adventureworks	person	address_type	MANAGED	address_type_id	0	INT	NO	pk_address_type_address_type_id					
+adventureworks	person	address_type	MANAGED	name	1	STRING	NO						
+adventureworks	person	address_type	MANAGED	rowguid	2	STRING	NO						
+adventureworks	person	address_type	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	person	business_entity	MANAGED	business_entity_id	0	INT	NO	pk_business_entity_business_entity_id					
+adventureworks	person	business_entity	MANAGED	rowguid	1	STRING	NO						
+adventureworks	person	business_entity	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	person	business_entity_address	MANAGED	business_entity_id	0	INT	NO	pk_business_entity_address_business_entity_id_address_id_address_type_id	fk_business_entity_address_business_entity_business_entity_id	adventureworks	person	business_entity	business_entity_id
+adventureworks	person	business_entity_address	MANAGED	address_id	1	INT	NO	pk_business_entity_address_business_entity_id_address_id_address_type_id	fk_business_entity_address_address_address_id	adventureworks	person	address	address_id
+adventureworks	person	business_entity_address	MANAGED	address_type_id	2	INT	NO	pk_business_entity_address_business_entity_id_address_id_address_type_id	fk_business_entity_address_address_type_address_type_id	adventureworks	person	address_type	address_type_id
+adventureworks	person	business_entity_address	MANAGED	rowguid	3	STRING	NO						
+adventureworks	person	business_entity_address	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	person	business_entity_contact	MANAGED	business_entity_id	0	INT	NO	pk_business_entity_contact_business_entity_id_person_id_contact_type_id	fk_business_entity_contact_business_entity_business_entity_id	adventureworks	person	business_entity	business_entity_id
+adventureworks	person	business_entity_contact	MANAGED	person_id	1	INT	NO	pk_business_entity_contact_business_entity_id_person_id_contact_type_id	fk_business_entity_contact_person_person_id	adventureworks	person	person	business_entity_id
+adventureworks	person	business_entity_contact	MANAGED	contact_type_id	2	INT	NO	pk_business_entity_contact_business_entity_id_person_id_contact_type_id	fk_business_entity_contact_contact_type_contact_type_id	adventureworks	person	contact_type	contact_type_id
+adventureworks	person	business_entity_contact	MANAGED	rowguid	3	STRING	NO						
+adventureworks	person	business_entity_contact	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	person	contact_type	MANAGED	contact_type_id	0	INT	NO	pk_contact_type_contact_type_id					
+adventureworks	person	contact_type	MANAGED	name	1	STRING	NO						
+adventureworks	person	contact_type	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	person	country_region	MANAGED	country_region_code	0	STRING	NO	pk_country_region_country_region_code					
+adventureworks	person	country_region	MANAGED	name	1	STRING	NO						
+adventureworks	person	country_region	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	person	email_address	MANAGED	business_entity_id	0	INT	NO	pk_email_address_business_entity_id_email_address_id	fk_email_address_person_business_entity_id	adventureworks	person	person	business_entity_id
+adventureworks	person	email_address	MANAGED	email_address_id	1	INT	NO	pk_email_address_business_entity_id_email_address_id					
+adventureworks	person	email_address	MANAGED	email_address	2	STRING	YES						
+adventureworks	person	email_address	MANAGED	rowguid	3	STRING	NO						
+adventureworks	person	email_address	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	person	password	MANAGED	business_entity_id	0	INT	NO	pk_password_business_entity_id	fk_password_person_business_entity_id	adventureworks	person	person	business_entity_id
+adventureworks	person	password	MANAGED	password_hash	1	STRING	NO						
+adventureworks	person	password	MANAGED	password_salt	2	STRING	NO						
+adventureworks	person	password	MANAGED	rowguid	3	STRING	NO						
+adventureworks	person	password	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	person	person	MANAGED	business_entity_id	0	INT	NO	pk_person_business_entity_id	fk_person_business_entity_business_entity_id	adventureworks	person	business_entity	business_entity_id
+adventureworks	person	person	MANAGED	person_type	1	STRING	NO						
+adventureworks	person	person	MANAGED	name_style	2	BOOLEAN	NO						
+adventureworks	person	person	MANAGED	title	3	STRING	YES						
+adventureworks	person	person	MANAGED	first_name	4	STRING	NO						
+adventureworks	person	person	MANAGED	middle_name	5	STRING	YES						
+adventureworks	person	person	MANAGED	last_name	6	STRING	NO						
+adventureworks	person	person	MANAGED	suffix	7	STRING	YES						
+adventureworks	person	person	MANAGED	email_promotion	8	INT	NO						
+adventureworks	person	person	MANAGED	additional_contact_info	9	STRING	YES						
+adventureworks	person	person	MANAGED	demographics	10	STRING	YES						
+adventureworks	person	person	MANAGED	rowguid	11	STRING	NO						
+adventureworks	person	person	MANAGED	modified_date	12	TIMESTAMP	NO						
+adventureworks	person	person_phone	MANAGED	business_entity_id	0	INT	NO	pk_person_phone_business_entity_id_phone_number_phone_number_type_id	fk_person_phone_person_business_entity_id	adventureworks	person	person	business_entity_id
+adventureworks	person	person_phone	MANAGED	phone_number	1	STRING	NO	pk_person_phone_business_entity_id_phone_number_phone_number_type_id					
+adventureworks	person	person_phone	MANAGED	phone_number_type_id	2	INT	NO	pk_person_phone_business_entity_id_phone_number_phone_number_type_id	fk_person_phone_phone_number_type_phone_number_type_id	adventureworks	person	phone_number_type	phone_number_type_id
+adventureworks	person	person_phone	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	person	phone_number_type	MANAGED	phone_number_type_id	0	INT	NO	pk_phone_number_type_phone_number_type_id					
+adventureworks	person	phone_number_type	MANAGED	name	1	STRING	NO						
+adventureworks	person	phone_number_type	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	person	state_province	MANAGED	state_province_id	0	INT	NO	pk_state_province_state_province_id					
+adventureworks	person	state_province	MANAGED	state_province_code	1	STRING	NO						
+adventureworks	person	state_province	MANAGED	country_region_code	2	STRING	NO		fk_state_province_country_region_country_region_code	adventureworks	person	country_region	country_region_code
+adventureworks	person	state_province	MANAGED	is_only_state_province_flag	3	BOOLEAN	NO						
+adventureworks	person	state_province	MANAGED	name	4	STRING	NO						
+adventureworks	person	state_province	MANAGED	territory_id	5	INT	NO		fk_state_province_sales_territory_territory_id	adventureworks	sales	sales_territory	territory_id
+adventureworks	person	state_province	MANAGED	rowguid	6	STRING	NO						
+adventureworks	person	state_province	MANAGED	modified_date	7	TIMESTAMP	NO						
+adventureworks	production	bill_of_materials	MANAGED	bill_of_materials_id	0	INT	NO	pk_bill_of_materials_bill_of_materials_id					
+adventureworks	production	bill_of_materials	MANAGED	product_assembly_id	1	INT	YES		fk_bill_of_materials_product_product_assembly_id	adventureworks	production	product	product_id
+adventureworks	production	bill_of_materials	MANAGED	component_id	2	INT	NO		fk_bill_of_materials_product_component_id	adventureworks	production	product	product_id
+adventureworks	production	bill_of_materials	MANAGED	start_date	3	TIMESTAMP	NO						
+adventureworks	production	bill_of_materials	MANAGED	end_date	4	TIMESTAMP	YES						
+adventureworks	production	bill_of_materials	MANAGED	unit_measure_code	5	STRING	NO		fk_bill_of_materials_unit_measure_unit_measure_code	adventureworks	production	unit_measure	unit_measure_code
+adventureworks	production	bill_of_materials	MANAGED	bom_level	6	SMALLINT	NO						
+adventureworks	production	bill_of_materials	MANAGED	per_assembly_qty	7	DECIMAL	NO						
+adventureworks	production	bill_of_materials	MANAGED	modified_date	8	TIMESTAMP	NO						
+adventureworks	production	culture	MANAGED	culture_id	0	STRING	NO	pk_culture_culture_id					
+adventureworks	production	culture	MANAGED	name	1	STRING	NO						
+adventureworks	production	culture	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	production	document	MANAGED	document_node	0	BINARY	NO	pk_document_document_node					
+adventureworks	production	document	MANAGED	document_level	1	STRING	YES						
+adventureworks	production	document	MANAGED	title	2	STRING	NO						
+adventureworks	production	document	MANAGED	owner	3	INT	NO		fk_document_employee_owner	adventureworks	human_resources	employee	business_entity_id
+adventureworks	production	document	MANAGED	folder_flag	4	BOOLEAN	NO						
+adventureworks	production	document	MANAGED	file_name	5	STRING	NO						
+adventureworks	production	document	MANAGED	file_extension	6	STRING	NO						
+adventureworks	production	document	MANAGED	revision	7	STRING	NO						
+adventureworks	production	document	MANAGED	change_number	8	INT	NO						
+adventureworks	production	document	MANAGED	status	9	TINYINT	NO						
+adventureworks	production	document	MANAGED	document_summary	10	STRING	YES						
+adventureworks	production	document	MANAGED	document	11	BINARY	YES						
+adventureworks	production	document	MANAGED	rowguid	12	STRING	NO						
+adventureworks	production	document	MANAGED	modified_date	13	TIMESTAMP	NO						
+adventureworks	production	illustration	MANAGED	illustration_id	0	INT	NO	pk_illustration_illustration_id					
+adventureworks	production	illustration	MANAGED	diagram	1	STRING	YES						
+adventureworks	production	illustration	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	production	location	MANAGED	location_id	0	SMALLINT	NO	pk_location_location_id					
+adventureworks	production	location	MANAGED	name	1	STRING	NO						
+adventureworks	production	location	MANAGED	cost_rate	2	DECIMAL	NO						
+adventureworks	production	location	MANAGED	availability	3	DECIMAL	NO						
+adventureworks	production	location	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	production	product	MANAGED	product_id	0	INT	NO	pk_product_product_id					
+adventureworks	production	product	MANAGED	name	1	STRING	NO						
+adventureworks	production	product	MANAGED	product_number	2	STRING	NO						
+adventureworks	production	product	MANAGED	make_flag	3	BOOLEAN	NO						
+adventureworks	production	product	MANAGED	finished_goods_flag	4	BOOLEAN	NO						
+adventureworks	production	product	MANAGED	color	5	STRING	YES						
+adventureworks	production	product	MANAGED	safety_stock_level	6	SMALLINT	NO						
+adventureworks	production	product	MANAGED	reorder_point	7	SMALLINT	NO						
+adventureworks	production	product	MANAGED	standard_cost	8	DECIMAL	NO						
+adventureworks	production	product	MANAGED	list_price	9	DECIMAL	NO						
+adventureworks	production	product	MANAGED	size	10	STRING	YES						
+adventureworks	production	product	MANAGED	size_unit_measure_code	11	STRING	YES		fk_product_unit_measure_size_unit_measure_code	adventureworks	production	unit_measure	unit_measure_code
+adventureworks	production	product	MANAGED	weight_unit_measure_code	12	STRING	YES		fk_product_unit_measure_weight_unit_measure_code	adventureworks	production	unit_measure	unit_measure_code
+adventureworks	production	product	MANAGED	weight	13	DECIMAL	YES						
+adventureworks	production	product	MANAGED	days_to_manufacture	14	INT	NO						
+adventureworks	production	product	MANAGED	product_line	15	STRING	YES						
+adventureworks	production	product	MANAGED	class	16	STRING	YES						
+adventureworks	production	product	MANAGED	style	17	STRING	YES						
+adventureworks	production	product	MANAGED	product_subcategory_id	18	INT	YES		fk_product_product_subcategory_product_subcategory_id	adventureworks	production	product_subcategory	product_subcategory_id
+adventureworks	production	product	MANAGED	product_model_id	19	INT	YES		fk_product_product_model_product_model_id	adventureworks	production	product_model	product_model_id
+adventureworks	production	product	MANAGED	sell_start_date	20	TIMESTAMP	NO						
+adventureworks	production	product	MANAGED	sell_end_date	21	TIMESTAMP	YES						
+adventureworks	production	product	MANAGED	discontinued_date	22	TIMESTAMP	YES						
+adventureworks	production	product	MANAGED	rowguid	23	STRING	NO						
+adventureworks	production	product	MANAGED	modified_date	24	TIMESTAMP	NO						
+adventureworks	production	product_category	MANAGED	product_category_id	0	INT	NO	pk_product_category_product_category_id					
+adventureworks	production	product_category	MANAGED	name	1	STRING	NO						
+adventureworks	production	product_category	MANAGED	rowguid	2	STRING	NO						
+adventureworks	production	product_category	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	production	product_cost_history	MANAGED	product_id	0	INT	NO	pk_product_cost_history_product_id_start_date	fk_product_cost_history_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	product_cost_history	MANAGED	start_date	1	TIMESTAMP	NO	pk_product_cost_history_product_id_start_date					
+adventureworks	production	product_cost_history	MANAGED	end_date	2	TIMESTAMP	YES						
+adventureworks	production	product_cost_history	MANAGED	standard_cost	3	DECIMAL	NO						
+adventureworks	production	product_cost_history	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	production	product_description	MANAGED	product_description_id	0	INT	NO	pk_product_description_product_description_id					
+adventureworks	production	product_description	MANAGED	description	1	STRING	NO						
+adventureworks	production	product_description	MANAGED	rowguid	2	STRING	NO						
+adventureworks	production	product_description	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	production	product_document	MANAGED	product_id	0	INT	NO	pk_product_document_product_id_document_node	fk_product_document_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	product_document	MANAGED	document_node	1	BINARY	NO	pk_product_document_product_id_document_node	fk_product_document_document_document_node	adventureworks	production	document	document_node
+adventureworks	production	product_document	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	production	product_inventory	MANAGED	product_id	0	INT	NO	pk_product_inventory_product_id_location_id	fk_product_inventory_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	product_inventory	MANAGED	location_id	1	SMALLINT	NO	pk_product_inventory_product_id_location_id	fk_product_inventory_location_location_id	adventureworks	production	location	location_id
+adventureworks	production	product_inventory	MANAGED	shelf	2	STRING	NO						
+adventureworks	production	product_inventory	MANAGED	bin	3	TINYINT	NO						
+adventureworks	production	product_inventory	MANAGED	quantity	4	SMALLINT	NO						
+adventureworks	production	product_inventory	MANAGED	rowguid	5	STRING	NO						
+adventureworks	production	product_inventory	MANAGED	modified_date	6	TIMESTAMP	NO						
+adventureworks	production	product_list_price_history	MANAGED	product_id	0	INT	NO	pk_product_list_price_history_product_id_start_date	fk_product_list_price_history_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	product_list_price_history	MANAGED	start_date	1	TIMESTAMP	NO	pk_product_list_price_history_product_id_start_date					
+adventureworks	production	product_list_price_history	MANAGED	end_date	2	TIMESTAMP	YES						
+adventureworks	production	product_list_price_history	MANAGED	list_price	3	DECIMAL	NO						
+adventureworks	production	product_list_price_history	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	production	product_model	MANAGED	product_model_id	0	INT	NO	pk_product_model_product_model_id					
+adventureworks	production	product_model	MANAGED	name	1	STRING	NO						
+adventureworks	production	product_model	MANAGED	catalog_description	2	STRING	YES						
+adventureworks	production	product_model	MANAGED	instructions	3	STRING	YES						
+adventureworks	production	product_model	MANAGED	rowguid	4	STRING	NO						
+adventureworks	production	product_model	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	production	product_model_illustration	MANAGED	product_model_id	0	INT	NO	pk_product_model_illustration_product_model_id_illustration_id	fk_product_model_illustration_product_model_product_model_id	adventureworks	production	product_model	product_model_id
+adventureworks	production	product_model_illustration	MANAGED	illustration_id	1	INT	NO	pk_product_model_illustration_product_model_id_illustration_id	fk_product_model_illustration_illustration_illustration_id	adventureworks	production	illustration	illustration_id
+adventureworks	production	product_model_illustration	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	production	product_model_product_description_culture	MANAGED	product_model_id	0	INT	NO	pk_product_model_product_description_culture_product_model_id_product_description_id_culture_id	fk_product_model_product_description_culture_product_model_product_model_id	adventureworks	production	product_model	product_model_id
+adventureworks	production	product_model_product_description_culture	MANAGED	product_description_id	1	INT	NO	pk_product_model_product_description_culture_product_model_id_product_description_id_culture_id	fk_product_model_product_description_culture_product_description_product_description_id	adventureworks	production	product_description	product_description_id
+adventureworks	production	product_model_product_description_culture	MANAGED	culture_id	2	STRING	NO	pk_product_model_product_description_culture_product_model_id_product_description_id_culture_id	fk_product_model_product_description_culture_culture_culture_id	adventureworks	production	culture	culture_id
+adventureworks	production	product_model_product_description_culture	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	production	product_photo	MANAGED	product_photo_id	0	INT	NO	pk_product_photo_product_photo_id					
+adventureworks	production	product_photo	MANAGED	thumb_nail_photo	1	BINARY	YES						
+adventureworks	production	product_photo	MANAGED	thumbnail_photo_file_name	2	STRING	YES						
+adventureworks	production	product_photo	MANAGED	large_photo	3	BINARY	YES						
+adventureworks	production	product_photo	MANAGED	large_photo_file_name	4	STRING	YES						
+adventureworks	production	product_photo	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	production	product_product_photo	MANAGED	product_id	0	INT	NO	pk_product_product_photo_product_id_product_photo_id	fk_product_product_photo_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	product_product_photo	MANAGED	product_photo_id	1	INT	NO	pk_product_product_photo_product_id_product_photo_id	fk_product_product_photo_product_photo_product_photo_id	adventureworks	production	product_photo	product_photo_id
+adventureworks	production	product_product_photo	MANAGED	primary	2	BOOLEAN	NO						
+adventureworks	production	product_product_photo	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	production	product_review	MANAGED	product_review_id	0	INT	NO	pk_product_review_product_review_id					
+adventureworks	production	product_review	MANAGED	product_id	1	INT	NO		fk_product_review_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	product_review	MANAGED	reviewer_name	2	STRING	NO						
+adventureworks	production	product_review	MANAGED	review_date	3	TIMESTAMP	NO						
+adventureworks	production	product_review	MANAGED	email_address	4	STRING	NO						
+adventureworks	production	product_review	MANAGED	rating	5	INT	NO						
+adventureworks	production	product_review	MANAGED	comments	6	STRING	YES						
+adventureworks	production	product_review	MANAGED	modified_date	7	TIMESTAMP	NO						
+adventureworks	production	product_subcategory	MANAGED	product_subcategory_id	0	INT	NO	pk_product_subcategory_product_subcategory_id					
+adventureworks	production	product_subcategory	MANAGED	product_category_id	1	INT	NO		fk_product_subcategory_product_category_product_category_id	adventureworks	production	product_category	product_category_id
+adventureworks	production	product_subcategory	MANAGED	name	2	STRING	NO						
+adventureworks	production	product_subcategory	MANAGED	rowguid	3	STRING	NO						
+adventureworks	production	product_subcategory	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	production	scrap_reason	MANAGED	scrap_reason_id	0	SMALLINT	NO	pk_scrap_reason_scrap_reason_id					
+adventureworks	production	scrap_reason	MANAGED	name	1	STRING	NO						
+adventureworks	production	scrap_reason	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	production	transaction_history	MANAGED	transaction_id	0	INT	NO	pk_transaction_history_transaction_id					
+adventureworks	production	transaction_history	MANAGED	product_id	1	INT	NO		fk_transaction_history_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	transaction_history	MANAGED	reference_order_id	2	INT	NO						
+adventureworks	production	transaction_history	MANAGED	reference_order_line_id	3	INT	NO						
+adventureworks	production	transaction_history	MANAGED	transaction_date	4	TIMESTAMP	NO						
+adventureworks	production	transaction_history	MANAGED	transaction_type	5	STRING	NO						
+adventureworks	production	transaction_history	MANAGED	quantity	6	INT	NO						
+adventureworks	production	transaction_history	MANAGED	actual_cost	7	DECIMAL	NO						
+adventureworks	production	transaction_history	MANAGED	modified_date	8	TIMESTAMP	NO						
+adventureworks	production	transaction_history_archive	MANAGED	transaction_id	0	INT	NO	pk_transaction_history_archive_transaction_id					
+adventureworks	production	transaction_history_archive	MANAGED	product_id	1	INT	NO						
+adventureworks	production	transaction_history_archive	MANAGED	reference_order_id	2	INT	NO						
+adventureworks	production	transaction_history_archive	MANAGED	reference_order_line_id	3	INT	NO						
+adventureworks	production	transaction_history_archive	MANAGED	transaction_date	4	TIMESTAMP	NO						
+adventureworks	production	transaction_history_archive	MANAGED	transaction_type	5	STRING	NO						
+adventureworks	production	transaction_history_archive	MANAGED	quantity	6	INT	NO						
+adventureworks	production	transaction_history_archive	MANAGED	actual_cost	7	DECIMAL	NO						
+adventureworks	production	transaction_history_archive	MANAGED	modified_date	8	TIMESTAMP	NO						
+adventureworks	production	unit_measure	MANAGED	unit_measure_code	0	STRING	NO	pk_unit_measure_unit_measure_code					
+adventureworks	production	unit_measure	MANAGED	name	1	STRING	NO						
+adventureworks	production	unit_measure	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	production	work_order	MANAGED	work_order_id	0	INT	NO	pk_work_order_work_order_id					
+adventureworks	production	work_order	MANAGED	product_id	1	INT	NO		fk_work_order_product_product_id	adventureworks	production	product	product_id
+adventureworks	production	work_order	MANAGED	order_qty	2	INT	NO						
+adventureworks	production	work_order	MANAGED	stocked_qty	3	STRING	YES						
+adventureworks	production	work_order	MANAGED	scrapped_qty	4	SMALLINT	NO						
+adventureworks	production	work_order	MANAGED	start_date	5	TIMESTAMP	NO						
+adventureworks	production	work_order	MANAGED	end_date	6	TIMESTAMP	YES						
+adventureworks	production	work_order	MANAGED	due_date	7	TIMESTAMP	NO						
+adventureworks	production	work_order	MANAGED	scrap_reason_id	8	SMALLINT	YES		fk_work_order_scrap_reason_scrap_reason_id	adventureworks	production	scrap_reason	scrap_reason_id
+adventureworks	production	work_order	MANAGED	modified_date	9	TIMESTAMP	NO						
+adventureworks	production	work_order_routing	MANAGED	work_order_id	0	INT	NO	pk_work_order_routing_work_order_id_product_id_operation_sequence	fk_work_order_routing_work_order_work_order_id	adventureworks	production	work_order	work_order_id
+adventureworks	production	work_order_routing	MANAGED	product_id	1	INT	NO	pk_work_order_routing_work_order_id_product_id_operation_sequence					
+adventureworks	production	work_order_routing	MANAGED	operation_sequence	2	SMALLINT	NO	pk_work_order_routing_work_order_id_product_id_operation_sequence					
+adventureworks	production	work_order_routing	MANAGED	location_id	3	SMALLINT	NO		fk_work_order_routing_location_location_id	adventureworks	production	location	location_id
+adventureworks	production	work_order_routing	MANAGED	scheduled_start_date	4	TIMESTAMP	NO						
+adventureworks	production	work_order_routing	MANAGED	scheduled_end_date	5	TIMESTAMP	NO						
+adventureworks	production	work_order_routing	MANAGED	actual_start_date	6	TIMESTAMP	YES						
+adventureworks	production	work_order_routing	MANAGED	actual_end_date	7	TIMESTAMP	YES						
+adventureworks	production	work_order_routing	MANAGED	actual_resource_hrs	8	DECIMAL	YES						
+adventureworks	production	work_order_routing	MANAGED	planned_cost	9	DECIMAL	NO						
+adventureworks	production	work_order_routing	MANAGED	actual_cost	10	DECIMAL	YES						
+adventureworks	production	work_order_routing	MANAGED	modified_date	11	TIMESTAMP	NO						
+adventureworks	purchasing	product_vendor	MANAGED	product_id	0	INT	NO	pk_product_vendor_product_id_business_entity_id	fk_product_vendor_product_product_id	adventureworks	production	product	product_id
+adventureworks	purchasing	product_vendor	MANAGED	business_entity_id	1	INT	NO	pk_product_vendor_product_id_business_entity_id	fk_product_vendor_vendor_business_entity_id	adventureworks	purchasing	vendor	business_entity_id
+adventureworks	purchasing	product_vendor	MANAGED	average_lead_time	2	INT	NO						
+adventureworks	purchasing	product_vendor	MANAGED	standard_price	3	DECIMAL	NO						
+adventureworks	purchasing	product_vendor	MANAGED	last_receipt_cost	4	DECIMAL	YES						
+adventureworks	purchasing	product_vendor	MANAGED	last_receipt_date	5	TIMESTAMP	YES						
+adventureworks	purchasing	product_vendor	MANAGED	min_order_qty	6	INT	NO						
+adventureworks	purchasing	product_vendor	MANAGED	max_order_qty	7	INT	NO						
+adventureworks	purchasing	product_vendor	MANAGED	on_order_qty	8	INT	YES						
+adventureworks	purchasing	product_vendor	MANAGED	unit_measure_code	9	STRING	NO		fk_product_vendor_unit_measure_unit_measure_code	adventureworks	production	unit_measure	unit_measure_code
+adventureworks	purchasing	product_vendor	MANAGED	modified_date	10	TIMESTAMP	NO						
+adventureworks	purchasing	purchase_order_detail	MANAGED	purchase_order_id	0	INT	NO	pk_purchase_order_detail_purchase_order_id_purchase_order_detail_id	fk_purchase_order_detail_purchase_order_header_purchase_order_id	adventureworks	purchasing	purchase_order_header	purchase_order_id
+adventureworks	purchasing	purchase_order_detail	MANAGED	purchase_order_detail_id	1	INT	NO	pk_purchase_order_detail_purchase_order_id_purchase_order_detail_id					
+adventureworks	purchasing	purchase_order_detail	MANAGED	due_date	2	TIMESTAMP	NO						
+adventureworks	purchasing	purchase_order_detail	MANAGED	order_qty	3	SMALLINT	NO						
+adventureworks	purchasing	purchase_order_detail	MANAGED	product_id	4	INT	NO		fk_purchase_order_detail_product_product_id	adventureworks	production	product	product_id
+adventureworks	purchasing	purchase_order_detail	MANAGED	unit_price	5	DECIMAL	NO						
+adventureworks	purchasing	purchase_order_detail	MANAGED	line_total	6	STRING	YES						
+adventureworks	purchasing	purchase_order_detail	MANAGED	received_qty	7	DECIMAL	NO						
+adventureworks	purchasing	purchase_order_detail	MANAGED	rejected_qty	8	DECIMAL	NO						
+adventureworks	purchasing	purchase_order_detail	MANAGED	stocked_qty	9	STRING	YES						
+adventureworks	purchasing	purchase_order_detail	MANAGED	modified_date	10	TIMESTAMP	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	purchase_order_id	0	INT	NO	pk_purchase_order_header_purchase_order_id					
+adventureworks	purchasing	purchase_order_header	MANAGED	revision_number	1	TINYINT	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	status	2	TINYINT	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	employee_id	3	INT	NO		fk_purchase_order_header_employee_employee_id	adventureworks	human_resources	employee	business_entity_id
+adventureworks	purchasing	purchase_order_header	MANAGED	vendor_id	4	INT	NO		fk_purchase_order_header_vendor_vendor_id	adventureworks	purchasing	vendor	business_entity_id
+adventureworks	purchasing	purchase_order_header	MANAGED	ship_method_id	5	INT	NO		fk_purchase_order_header_ship_method_ship_method_id	adventureworks	purchasing	ship_method	ship_method_id
+adventureworks	purchasing	purchase_order_header	MANAGED	order_date	6	TIMESTAMP	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	ship_date	7	TIMESTAMP	YES						
+adventureworks	purchasing	purchase_order_header	MANAGED	sub_total	8	DECIMAL	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	tax_amt	9	DECIMAL	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	freight	10	DECIMAL	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	total_due	11	STRING	NO						
+adventureworks	purchasing	purchase_order_header	MANAGED	modified_date	12	TIMESTAMP	NO						
+adventureworks	purchasing	ship_method	MANAGED	ship_method_id	0	INT	NO	pk_ship_method_ship_method_id					
+adventureworks	purchasing	ship_method	MANAGED	name	1	STRING	NO						
+adventureworks	purchasing	ship_method	MANAGED	ship_base	2	DECIMAL	NO						
+adventureworks	purchasing	ship_method	MANAGED	ship_rate	3	DECIMAL	NO						
+adventureworks	purchasing	ship_method	MANAGED	rowguid	4	STRING	NO						
+adventureworks	purchasing	ship_method	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	purchasing	vendor	MANAGED	business_entity_id	0	INT	NO	pk_vendor_business_entity_id	fk_vendor_business_entity_business_entity_id	adventureworks	person	business_entity	business_entity_id
+adventureworks	purchasing	vendor	MANAGED	account_number	1	STRING	NO						
+adventureworks	purchasing	vendor	MANAGED	name	2	STRING	NO						
+adventureworks	purchasing	vendor	MANAGED	credit_rating	3	TINYINT	NO						
+adventureworks	purchasing	vendor	MANAGED	preferred_vendor_status	4	BOOLEAN	NO						
+adventureworks	purchasing	vendor	MANAGED	active_flag	5	BOOLEAN	NO						
+adventureworks	purchasing	vendor	MANAGED	purchasing_web_service_url	6	STRING	YES						
+adventureworks	purchasing	vendor	MANAGED	modified_date	7	TIMESTAMP	NO						
+adventureworks	sales	country_region_currency	MANAGED	country_region_code	0	STRING	NO	pk_country_region_currency_country_region_code_currency_code	fk_country_region_currency_country_region_country_region_code	adventureworks	person	country_region	country_region_code
+adventureworks	sales	country_region_currency	MANAGED	currency_code	1	STRING	NO	pk_country_region_currency_country_region_code_currency_code	fk_country_region_currency_currency_currency_code	adventureworks	sales	currency	currency_code
+adventureworks	sales	country_region_currency	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	sales	credit_card	MANAGED	credit_card_id	0	INT	NO	pk_credit_card_credit_card_id					
+adventureworks	sales	credit_card	MANAGED	card_type	1	STRING	NO						
+adventureworks	sales	credit_card	MANAGED	card_number	2	STRING	NO						
+adventureworks	sales	credit_card	MANAGED	exp_month	3	TINYINT	NO						
+adventureworks	sales	credit_card	MANAGED	exp_year	4	SMALLINT	NO						
+adventureworks	sales	credit_card	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	sales	currency	MANAGED	currency_code	0	STRING	NO	pk_currency_currency_code					
+adventureworks	sales	currency	MANAGED	name	1	STRING	NO						
+adventureworks	sales	currency	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	sales	currency_rate	MANAGED	currency_rate_id	0	INT	NO	pk_currency_rate_currency_rate_id					
+adventureworks	sales	currency_rate	MANAGED	currency_rate_date	1	TIMESTAMP	NO						
+adventureworks	sales	currency_rate	MANAGED	from_currency_code	2	STRING	NO		fk_currency_rate_currency_from_currency_code	adventureworks	sales	currency	currency_code
+adventureworks	sales	currency_rate	MANAGED	to_currency_code	3	STRING	NO		fk_currency_rate_currency_to_currency_code	adventureworks	sales	currency	currency_code
+adventureworks	sales	currency_rate	MANAGED	average_rate	4	DECIMAL	NO						
+adventureworks	sales	currency_rate	MANAGED	end_of_day_rate	5	DECIMAL	NO						
+adventureworks	sales	currency_rate	MANAGED	modified_date	6	TIMESTAMP	NO						
+adventureworks	sales	customer	MANAGED	customer_id	0	INT	NO	pk_customer_customer_id					
+adventureworks	sales	customer	MANAGED	person_id	1	INT	YES		fk_customer_person_person_id	adventureworks	person	person	business_entity_id
+adventureworks	sales	customer	MANAGED	store_id	2	INT	YES		fk_customer_store_store_id	adventureworks	sales	store	business_entity_id
+adventureworks	sales	customer	MANAGED	territory_id	3	INT	YES		fk_customer_sales_territory_territory_id	adventureworks	sales	sales_territory	territory_id
+adventureworks	sales	customer	MANAGED	account_number	4	STRING	YES						
+adventureworks	sales	customer	MANAGED	rowguid	5	STRING	NO						
+adventureworks	sales	customer	MANAGED	modified_date	6	TIMESTAMP	NO						
+adventureworks	sales	person_credit_card	MANAGED	business_entity_id	0	INT	NO	pk_person_credit_card_business_entity_id_credit_card_id	fk_person_credit_card_person_business_entity_id	adventureworks	person	person	business_entity_id
+adventureworks	sales	person_credit_card	MANAGED	credit_card_id	1	INT	NO	pk_person_credit_card_business_entity_id_credit_card_id	fk_person_credit_card_credit_card_credit_card_id	adventureworks	sales	credit_card	credit_card_id
+adventureworks	sales	person_credit_card	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	sales	sales_order_detail	MANAGED	sales_order_id	0	INT	NO	pk_sales_order_detail_sales_order_id_sales_order_detail_id	fk_sales_order_detail_sales_order_header_sales_order_id	adventureworks	sales	sales_order_header	sales_order_id
+adventureworks	sales	sales_order_detail	MANAGED	sales_order_detail_id	1	INT	NO	pk_sales_order_detail_sales_order_id_sales_order_detail_id					
+adventureworks	sales	sales_order_detail	MANAGED	carrier_tracking_number	2	STRING	YES						
+adventureworks	sales	sales_order_detail	MANAGED	order_qty	3	SMALLINT	NO						
+adventureworks	sales	sales_order_detail	MANAGED	product_id	4	INT	NO		fk_sales_order_detail_special_offer_product_special_offer_id_product_id	adventureworks	sales	special_offer_product	product_id
+adventureworks	sales	sales_order_detail	MANAGED	special_offer_id	5	INT	NO		fk_sales_order_detail_special_offer_product_special_offer_id_product_id	adventureworks	sales	special_offer_product	special_offer_id
+adventureworks	sales	sales_order_detail	MANAGED	unit_price	6	DECIMAL	NO						
+adventureworks	sales	sales_order_detail	MANAGED	unit_price_discount	7	DECIMAL	NO						
+adventureworks	sales	sales_order_detail	MANAGED	line_total	8	STRING	YES						
+adventureworks	sales	sales_order_detail	MANAGED	rowguid	9	STRING	NO						
+adventureworks	sales	sales_order_detail	MANAGED	modified_date	10	TIMESTAMP	NO						
+adventureworks	sales	sales_order_header	MANAGED	sales_order_id	0	INT	NO	pk_sales_order_header_sales_order_id					
+adventureworks	sales	sales_order_header	MANAGED	revision_number	1	TINYINT	NO						
+adventureworks	sales	sales_order_header	MANAGED	order_date	2	TIMESTAMP	NO						
+adventureworks	sales	sales_order_header	MANAGED	due_date	3	TIMESTAMP	NO						
+adventureworks	sales	sales_order_header	MANAGED	ship_date	4	TIMESTAMP	YES						
+adventureworks	sales	sales_order_header	MANAGED	status	5	TINYINT	NO						
+adventureworks	sales	sales_order_header	MANAGED	online_order_flag	6	BOOLEAN	NO						
+adventureworks	sales	sales_order_header	MANAGED	sales_order_number	7	STRING	YES						
+adventureworks	sales	sales_order_header	MANAGED	purchase_order_number	8	STRING	YES						
+adventureworks	sales	sales_order_header	MANAGED	account_number	9	STRING	YES						
+adventureworks	sales	sales_order_header	MANAGED	customer_id	10	INT	NO		fk_sales_order_header_customer_customer_id	adventureworks	sales	customer	customer_id
+adventureworks	sales	sales_order_header	MANAGED	sales_person_id	11	INT	YES		fk_sales_order_header_sales_person_sales_person_id	adventureworks	sales	sales_person	business_entity_id
+adventureworks	sales	sales_order_header	MANAGED	territory_id	12	INT	YES		fk_sales_order_header_sales_territory_territory_id	adventureworks	sales	sales_territory	territory_id
+adventureworks	sales	sales_order_header	MANAGED	bill_to_address_id	13	INT	NO		fk_sales_order_header_address_bill_to_address_id	adventureworks	person	address	address_id
+adventureworks	sales	sales_order_header	MANAGED	ship_to_address_id	14	INT	NO		fk_sales_order_header_address_ship_to_address_id	adventureworks	person	address	address_id
+adventureworks	sales	sales_order_header	MANAGED	ship_method_id	15	INT	NO		fk_sales_order_header_ship_method_ship_method_id	adventureworks	purchasing	ship_method	ship_method_id
+adventureworks	sales	sales_order_header	MANAGED	credit_card_id	16	INT	YES		fk_sales_order_header_credit_card_credit_card_id	adventureworks	sales	credit_card	credit_card_id
+adventureworks	sales	sales_order_header	MANAGED	credit_card_approval_code	17	STRING	YES						
+adventureworks	sales	sales_order_header	MANAGED	currency_rate_id	18	INT	YES		fk_sales_order_header_currency_rate_currency_rate_id	adventureworks	sales	currency_rate	currency_rate_id
+adventureworks	sales	sales_order_header	MANAGED	sub_total	19	DECIMAL	NO						
+adventureworks	sales	sales_order_header	MANAGED	tax_amt	20	DECIMAL	NO						
+adventureworks	sales	sales_order_header	MANAGED	freight	21	DECIMAL	NO						
+adventureworks	sales	sales_order_header	MANAGED	total_due	22	STRING	YES						
+adventureworks	sales	sales_order_header	MANAGED	comment	23	STRING	YES						
+adventureworks	sales	sales_order_header	MANAGED	rowguid	24	STRING	NO						
+adventureworks	sales	sales_order_header	MANAGED	modified_date	25	TIMESTAMP	NO						
+adventureworks	sales	sales_order_header_sales_reason	MANAGED	sales_order_id	0	INT	NO	pk_sales_order_header_sales_reason_sales_order_id_sales_reason_id	fk_sales_order_header_sales_reason_sales_order_header_sales_order_id	adventureworks	sales	sales_order_header	sales_order_id
+adventureworks	sales	sales_order_header_sales_reason	MANAGED	sales_reason_id	1	INT	NO	pk_sales_order_header_sales_reason_sales_order_id_sales_reason_id	fk_sales_order_header_sales_reason_sales_reason_sales_reason_id	adventureworks	sales	sales_reason	sales_reason_id
+adventureworks	sales	sales_order_header_sales_reason	MANAGED	modified_date	2	TIMESTAMP	NO						
+adventureworks	sales	sales_person	MANAGED	business_entity_id	0	INT	NO	pk_sales_person_business_entity_id	fk_sales_person_employee_business_entity_id	adventureworks	human_resources	employee	business_entity_id
+adventureworks	sales	sales_person	MANAGED	territory_id	1	INT	YES		fk_sales_person_sales_territory_territory_id	adventureworks	sales	sales_territory	territory_id
+adventureworks	sales	sales_person	MANAGED	sales_quota	2	DECIMAL	YES						
+adventureworks	sales	sales_person	MANAGED	bonus	3	DECIMAL	NO						
+adventureworks	sales	sales_person	MANAGED	commission_pct	4	DECIMAL	NO						
+adventureworks	sales	sales_person	MANAGED	sales_ytd	5	DECIMAL	NO						
+adventureworks	sales	sales_person	MANAGED	sales_last_year	6	DECIMAL	NO						
+adventureworks	sales	sales_person	MANAGED	rowguid	7	STRING	NO						
+adventureworks	sales	sales_person	MANAGED	modified_date	8	TIMESTAMP	NO						
+adventureworks	sales	sales_person_quota_history	MANAGED	business_entity_id	0	INT	NO	pk_sales_person_quota_history_business_entity_id_quota_date	fk_sales_person_quota_history_sales_person_business_entity_id	adventureworks	sales	sales_person	business_entity_id
+adventureworks	sales	sales_person_quota_history	MANAGED	quota_date	1	TIMESTAMP	NO	pk_sales_person_quota_history_business_entity_id_quota_date					
+adventureworks	sales	sales_person_quota_history	MANAGED	sales_quota	2	DECIMAL	NO						
+adventureworks	sales	sales_person_quota_history	MANAGED	rowguid	3	STRING	NO						
+adventureworks	sales	sales_person_quota_history	MANAGED	modified_date	4	TIMESTAMP	NO						
+adventureworks	sales	sales_reason	MANAGED	sales_reason_id	0	INT	NO	pk_sales_reason_sales_reason_id					
+adventureworks	sales	sales_reason	MANAGED	name	1	STRING	NO						
+adventureworks	sales	sales_reason	MANAGED	reason_type	2	STRING	NO						
+adventureworks	sales	sales_reason	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	sales	sales_tax_rate	MANAGED	sales_tax_rate_id	0	INT	NO	pk_sales_tax_rate_sales_tax_rate_id					
+adventureworks	sales	sales_tax_rate	MANAGED	state_province_id	1	INT	NO		fk_sales_tax_rate_state_province_state_province_id	adventureworks	person	state_province	state_province_id
+adventureworks	sales	sales_tax_rate	MANAGED	tax_type	2	TINYINT	NO						
+adventureworks	sales	sales_tax_rate	MANAGED	tax_rate	3	DECIMAL	NO						
+adventureworks	sales	sales_tax_rate	MANAGED	name	4	STRING	NO						
+adventureworks	sales	sales_tax_rate	MANAGED	rowguid	5	STRING	NO						
+adventureworks	sales	sales_tax_rate	MANAGED	modified_date	6	TIMESTAMP	NO						
+adventureworks	sales	sales_territory	MANAGED	territory_id	0	INT	NO	pk_sales_territory_territory_id					
+adventureworks	sales	sales_territory	MANAGED	name	1	STRING	NO						
+adventureworks	sales	sales_territory	MANAGED	country_region_code	2	STRING	NO		fk_sales_territory_country_region_country_region_code	adventureworks	person	country_region	country_region_code
+adventureworks	sales	sales_territory	MANAGED	group	3	STRING	NO						
+adventureworks	sales	sales_territory	MANAGED	sales_ytd	4	DECIMAL	NO						
+adventureworks	sales	sales_territory	MANAGED	sales_last_year	5	DECIMAL	NO						
+adventureworks	sales	sales_territory	MANAGED	cost_ytd	6	DECIMAL	NO						
+adventureworks	sales	sales_territory	MANAGED	cost_last_year	7	DECIMAL	NO						
+adventureworks	sales	sales_territory	MANAGED	rowguid	8	STRING	NO						
+adventureworks	sales	sales_territory	MANAGED	modified_date	9	TIMESTAMP	NO						
+adventureworks	sales	sales_territory_history	MANAGED	business_entity_id	0	INT	NO	pk_sales_territory_history_business_entity_id_start_date_territory_id	fk_sales_territory_history_sales_person_business_entity_id	adventureworks	sales	sales_person	business_entity_id
+adventureworks	sales	sales_territory_history	MANAGED	territory_id	1	INT	NO	pk_sales_territory_history_business_entity_id_start_date_territory_id	fk_sales_territory_history_sales_territory_territory_id	adventureworks	sales	sales_territory	territory_id
+adventureworks	sales	sales_territory_history	MANAGED	start_date	2	TIMESTAMP	NO	pk_sales_territory_history_business_entity_id_start_date_territory_id					
+adventureworks	sales	sales_territory_history	MANAGED	end_date	3	TIMESTAMP	YES						
+adventureworks	sales	sales_territory_history	MANAGED	rowguid	4	STRING	NO						
+adventureworks	sales	sales_territory_history	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	sales	shopping_cart_item	MANAGED	shopping_cart_item_id	0	INT	NO	pk_shopping_cart_item_shopping_cart_item_id					
+adventureworks	sales	shopping_cart_item	MANAGED	shopping_cart_id	1	STRING	NO						
+adventureworks	sales	shopping_cart_item	MANAGED	quantity	2	INT	NO						
+adventureworks	sales	shopping_cart_item	MANAGED	product_id	3	INT	NO		fk_shopping_cart_item_product_product_id	adventureworks	production	product	product_id
+adventureworks	sales	shopping_cart_item	MANAGED	date_created	4	TIMESTAMP	NO						
+adventureworks	sales	shopping_cart_item	MANAGED	modified_date	5	TIMESTAMP	NO						
+adventureworks	sales	special_offer	MANAGED	special_offer_id	0	INT	NO	pk_special_offer_special_offer_id					
+adventureworks	sales	special_offer	MANAGED	description	1	STRING	NO						
+adventureworks	sales	special_offer	MANAGED	discount_pct	2	DECIMAL	NO						
+adventureworks	sales	special_offer	MANAGED	type	3	STRING	NO						
+adventureworks	sales	special_offer	MANAGED	category	4	STRING	NO						
+adventureworks	sales	special_offer	MANAGED	start_date	5	TIMESTAMP	NO						
+adventureworks	sales	special_offer	MANAGED	end_date	6	TIMESTAMP	NO						
+adventureworks	sales	special_offer	MANAGED	min_qty	7	INT	NO						
+adventureworks	sales	special_offer	MANAGED	max_qty	8	INT	YES						
+adventureworks	sales	special_offer	MANAGED	rowguid	9	STRING	NO						
+adventureworks	sales	special_offer	MANAGED	modified_date	10	TIMESTAMP	NO						
+adventureworks	sales	special_offer_product	MANAGED	special_offer_id	0	INT	NO	pk_special_offer_product_special_offer_id_product_id	fk_special_offer_product_special_offer_special_offer_id	adventureworks	sales	special_offer	special_offer_id
+adventureworks	sales	special_offer_product	MANAGED	product_id	1	INT	NO	pk_special_offer_product_special_offer_id_product_id	fk_special_offer_product_product_product_id	adventureworks	production	product	product_id
+adventureworks	sales	special_offer_product	MANAGED	rowguid	2	STRING	NO						
+adventureworks	sales	special_offer_product	MANAGED	modified_date	3	TIMESTAMP	NO						
+adventureworks	sales	store	MANAGED	business_entity_id	0	INT	NO	pk_store_business_entity_id	fk_store_business_entity_business_entity_id	adventureworks	person	business_entity	business_entity_id
+adventureworks	sales	store	MANAGED	name	1	STRING	NO						
+adventureworks	sales	store	MANAGED	sales_person_id	2	INT	YES		fk_store_sales_person_sales_person_id	adventureworks	sales	sales_person	business_entity_id
+adventureworks	sales	store	MANAGED	demographics	3	STRING	YES						
+adventureworks	sales	store	MANAGED	rowguid	4	STRING	NO						
+adventureworks	sales	store	MANAGED	modified_date	5	TIMESTAMP	NO						

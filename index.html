@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERD Explorer</title>
+    <meta name="description" content="Browser-only ERD explorer for database metadata. No data leaves your browser." />
+    <style>
+      /* Boot loader: visible until the app bundle has loaded and React mounts. */
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; font: 14px system-ui, sans-serif;
+              background: #f7f7f5; color: #555; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #boot { background: #17181a; color: #aaa; } }
+      :root[data-theme='dark'] #boot { background: #17181a; color: #aaa; }
+      #boot .ring { width: 36px; height: 36px; border-radius: 50%; border: 3px solid currentColor;
+                    border-right-color: transparent; animation: boot-spin .8s linear infinite; margin: 0 auto 12px; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+    </style>
+    <script>
+      // Apply a saved light/dark choice before first paint (default: follow the OS).
+      try { var t = localStorage.getItem('erd-explorer:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot"><div><div class="ring"></div>Loading ERD Explorer…</div></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

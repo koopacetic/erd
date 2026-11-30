@@ -1,0 +1,4 @@
+Only table/column/constraint metadata is included; no row data.
+
+adventureworks.tsv: derived from the AdventureWorks sample databases, Copyright (c) Microsoft Corporation, MIT License, https://github.com/microsoft/sql-server-samples
+databricks-samples.tsv: table and column names of the TPC-H and TPC-DS benchmark schemas (TPC Benchmark is a trademark of the Transaction Processing Performance Council, https://www.tpc.org), as published in Databricks' samples catalog; keys from the public TPC kit DDL.

@@ -1,0 +1,9 @@
+# Lint config for the test-data scripts (python3, stdlib only).
+# Run with `npm run lint:py` (needs ruff: `pipx install ruff` or `pip install ruff`).
+line-length = 120
+target-version = "py311"
+extend-exclude = ["./testdata", "./node_modules", "./dist"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001"]  # long DDL regexes; Unicode arrows in docstrings are intended
