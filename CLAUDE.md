@@ -23,7 +23,7 @@ A static, browser-only ERD explorer (GitHub Pages at `<user>.github.io/erd`, no 
 - `npm run lint`: Biome check + ruff (`pipx install ruff==0.17.5`). `npm run lint:fix` applies Biome fixes and formatting. Keep lint clean; any suppression needs a reason comment.
 - `npm run eval` (needs the samples built): scores inference vs. declared constraints for every dataset in `testdata/out/` and writes `review/demos/<date>-inference.md`.
   - **Baseline, don't regress:** AW DW PK 27/28, FK 44/44 · AW OLTP PK 67/71, FK 80/90 (6 wrong-target, all ambiguous) · TPC-H PK 8/8, FK 8/8 · TPC-DS PK 18/24, FK 102/102 · combined AdventureWorks sample FK 124/134.
-- **Deploy:** GitHub Actions on push to `main` (`.github/workflows/deploy.yml`): lint, test, build, Pages.
+- **Deploy:** GitHub Actions on push to `master` (`.github/workflows/deploy.yml`): lint, test, build, Pages.
 - **TPC licensing:** never ship the kit files (`testdata/downloads/tpc/`). Only derived metadata ships, in `databricks-samples.tsv`, with a trademark notice (owner approved, Q-14).
 - Node 26 runs `.ts` directly, so imports use `.ts` extensions.
 - **Browser smoke test:** `agent/spikes/2026-11-29-browser-smoke-test/` (puppeteer-core + system Firefox, outside repo deps). `?debug` in the URL exposes `window.__erdCy`.

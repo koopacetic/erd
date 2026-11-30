@@ -62,7 +62,7 @@ npm run build          # type-check + static site in dist/
 npm run preview        # serve dist/ at http://localhost:4173
 ```
 
-**Deploy:** pushing to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which lints, tests, builds the site (including the committed samples) and publishes `dist/` to GitHub Pages. One-time setup: repository Settings → Pages → Source: **GitHub Actions**.
+**Deploy:** pushing to `master` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which lints, tests, builds the site (including the committed samples) and publishes `dist/` to GitHub Pages. One-time setup: repository Settings → Pages → Source: **GitHub Actions**.
 
 ---
 
